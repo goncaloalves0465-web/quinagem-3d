@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><title>Quinagem de chapa em 3D: programa e desenho de peças | Quinagem 3D</title>
+<meta name="description" content="Programa que simula a quinagem de chapa: ferramentas, ordem das dobras, colisões e valores para a quinadora. Desenho e preparação de peças a partir de STEP, DXF ou de uma ideia.">
+<link rel="canonical" href="https://goncaloalves0465-web.github.io/quinagem-3d/">
+<link rel="alternate" hreflang="pt" href="https://goncaloalves0465-web.github.io/quinagem-3d/">
+<link rel="alternate" hreflang="en" href="https://goncaloalves0465-web.github.io/quinagem-3d/en.html">
+<link rel="alternate" hreflang="es" href="https://goncaloalves0465-web.github.io/quinagem-3d/es.html">
+<link rel="alternate" hreflang="x-default" href="https://goncaloalves0465-web.github.io/quinagem-3d/">
+<meta property="og:title" content="Quinagem de chapa em 3D: programa e desenho de peças | Quinagem 3D">
+<meta property="og:description" content="Programa que simula a quinagem de chapa: ferramentas, ordem das dobras, colisões e valores para a quinadora. Desenho e preparação de peças a partir de STEP, DXF ou de uma ideia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://goncaloalves0465-web.github.io/quinagem-3d/">
+<meta property="og:image" content="https://goncaloalves0465-web.github.io/quinagem-3d/img2/capa.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--aco:#e7e9eb;--ink:#1a2127;--sub:#505c65;--line:#cfd6da;--red:#a52a1c;--graf:#1f272d}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0}h1,h2,h3{font-weight:600;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(36px,4.4vw,52px);line-height:1.04}h2{font-size:clamp(29px,3.2vw,40px)}h3{font-size:20px;line-height:1.25;letter-spacing:0}
+p{max-width:60ch;color:var(--sub);text-wrap:pretty}img{display:block;max-width:100%;height:auto}a{color:inherit}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}section{padding-block:clamp(56px,8vw,112px)}
+[hidden]{display:none!important}:focus-visible{outline:3px solid #1f6fb2;outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:28px;min-height:64px}
+.marca{display:flex;align-items:center;gap:11px;font-weight:700;font-size:19px;text-decoration:none;margin-right:auto;white-space:nowrap}
+header nav{display:flex;gap:28px}header nav a{text-decoration:none;font-weight:500;font-size:16px;padding:12px 0}header nav a:hover{color:var(--red)}.lg{display:flex}.lg a{min-width:36px;min-height:44px;display:grid;place-items:center;text-decoration:none;font-size:15px;color:var(--sub)}.lg [aria-current]{color:var(--ink);font-weight:700}.lg a:hover{color:var(--red)}
+.filme{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(24px,5vw,72px);align-items:center}.filme div{display:grid;gap:16px}.filme video{display:block;width:100%;aspect-ratio:16/9;border-radius:4px;background:var(--aco)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:3px;border:1px solid var(--red);background:var(--red);color:#fff;font:600 16px Archivo,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.bt:hover{background:#7f1e13;border-color:#7f1e13}.bt.cl{background:transparent;border-color:#6b7780;color:var(--ink)}.bt.cl:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+header .bt{min-height:44px;padding:0 18px}.bts{display:flex;flex-wrap:wrap;gap:12px}
+.hero{background:var(--aco);padding:0;overflow:hidden}
+.palco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+.palco>div{display:grid;gap:22px;padding-block:40px;position:relative;z-index:1}.palco p{font-size:19px;line-height:1.5;color:#3e4a53;max-width:42ch}
+.palco img{width:calc(100% + max(0px,(100vw - 1240px)/4));max-width:none;aspect-ratio:1600/1080}
+.cmd{background:var(--graf);color:#fff}.cmd .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 32px;align-items:center;padding-block:22px}
+.cmd .bt{min-width:132px;background:#fff;border-color:#fff;color:var(--ink)}.cmd .bt:hover{background:#d6dde1}
+.fita{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.fita button{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;display:grid;align-content:center;gap:8px;font-size:14px;color:#c3ced5}
+.fita button:focus-visible{outline:3px solid #6db3ee;outline-offset:3px}.fita i{display:block;height:5px;background:#46535c;border-radius:3px;overflow:hidden}.fita i b{display:block;height:100%;width:0;background:#4aa3e8}
+.fita [aria-current=true]{color:#fff;font-weight:600}
+.val{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #3c4851;padding-top:18px;gap:16px}
+dt{font-size:14px;color:#b9c5cc}dd{font-size:25px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}
+.cmd small{grid-column:1/-1;font-size:14px;color:#b9c5cc}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.duas article{background:var(--aco);display:grid;grid-template-rows:auto 1fr;overflow:hidden;border-radius:4px}
+.duas img{width:100%;aspect-ratio:14/8;object-fit:cover}.duas div{padding:26px clamp(20px,3vw,40px) clamp(24px,3vw,40px);display:grid;gap:14px;justify-items:start;align-content:start}.duas .bt{margin-top:8px}
+.cab{display:grid;gap:16px;margin-bottom:clamp(32px,4vw,56px)}.cab p{font-size:19px}
+.passo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(24px,5vw,72px);padding-block:clamp(28px,3.5vw,48px);border-top:1px solid var(--line)}
+.passo>div{display:grid;gap:12px;align-content:start}.passo h3{font-size:25px;line-height:1.15;letter-spacing:-.01em}
+.passo figure{margin:0;background:var(--aco);padding:clamp(12px,2.4vw,28px);border-radius:4px}.passo img{width:100%;border-radius:3px;box-shadow:0 1px 2px #1a212733,0 14px 34px -14px #1a212766}
+#particulares{padding-bottom:0}
+.graf{background:var(--graf);color:#fff}.graf p{color:#c6d0d6}
+.qd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(28px,5vw,72px)}.qd div{display:grid;gap:10px;align-content:start;border-top:1px solid #46535c;padding-top:20px}
+.lim{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(24px,5vw,72px)}.lim .cab{margin:0;align-content:start}.lim .cab p{font-size:17px}
+.col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}ul,ol{padding-left:20px;display:grid;gap:10px;margin-top:14px;color:var(--sub)}li::marker{color:var(--red);font-weight:600}
+.inst{background:var(--aco)}.inst .cx{background:#fff;border-radius:4px;padding:clamp(22px,4vw,56px);display:grid;gap:36px}
+.inst .topo{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}.inst .topo>div{display:grid;gap:10px}
+code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere;color:var(--ink)}.inst p+p{margin-top:12px}
+.emp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,3vw,40px);margin-bottom:clamp(32px,5vw,64px)}
+.emp div{display:grid;gap:10px;align-content:start}.emp img{width:100%;aspect-ratio:14/9;object-fit:contain;padding:14px;background:var(--aco);border-radius:4px;margin-bottom:10px}
+form{display:grid;gap:24px;background:var(--aco);border-radius:4px;padding:clamp(20px,4vw,56px)}.cp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px}.tudo{grid-column:1/-1}
+label{display:grid;gap:7px;font-weight:500;font-size:16px}input,select,textarea{font:400 16px Archivo,"Segoe UI",sans-serif;color:var(--ink);background:#fff;border:1px solid #7d8992;border-radius:3px;padding:11px 12px;min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #1f6fb2;border-color:#1f6fb2}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border-radius:3px;padding:18px;margin:0;font:16px/1.5 Archivo,"Segoe UI",sans-serif}
+footer{background:var(--graf);color:#fff;padding-block:48px}footer .w{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:32px 48px}footer p{font-size:15px;color:#b9c5cc;margin-top:14px}
+footer nav{display:grid;gap:4px;align-content:start;font-size:16px}footer nav a{color:#dbe3e7;text-decoration:none;padding:6px 0;overflow-wrap:anywhere}footer nav a:hover{text-decoration:underline}
+.qf{display:grid;gap:10px;margin-bottom:clamp(32px,5vw,64px)}.qf h3{font-size:25px}.prc{display:grid;gap:18px;margin-bottom:clamp(32px,5vw,64px)}.prc h3{font-size:25px}.prc dl{margin:0;border-top:1px solid #cfd6da}.prc dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 90px;gap:6px 24px;padding:16px 0;border-bottom:1px solid #cfd6da;align-items:baseline}.prc dt{font-size:17px;font-weight:600;color:var(--ink)}.prc dd{margin:0;font-size:16px;font-weight:400}.prc dd.eu{font-size:21px;font-weight:600;text-align:right;color:var(--ink);white-space:nowrap}
+@media(max-width:860px){.palco,.passo,.lim,.duas,.emp,.filme{grid-template-columns:minmax(0,1fr)}.palco>div{padding-block:36px 0}.palco img{width:calc(100% + 40px);margin-inline:-20px}.cp{grid-template-columns:repeat(2,minmax(0,1fr))}header nav{display:none}footer .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .w>div{grid-column:1/-1}}
+@media(max-width:560px){.prc dl div{grid-template-columns:minmax(0,1fr) auto}.prc dd:not(.eu){grid-column:1/-1;grid-row:2}body{font-size:16px}header .w{gap:10px}.marca{font-size:0;gap:0}header .bt{padding:0 14px}dd{font-size:20px}.bt{padding:10px 16px;text-align:center}.cp,.col,.qd{grid-template-columns:minmax(0,1fr)}.cmd .w{grid-template-columns:minmax(0,1fr)}.val{grid-template-columns:repeat(3,minmax(0,1fr))}.palco p,.cab p{font-size:17px}.fita{gap:4px}.fita span{font-size:0}.fita span b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bt{transition:none}}
+</style></head><body>
+<header><div class="w"><a class="marca" href="#topo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M9 1h12v9l-6 7-6-7z" fill="#a52a1c"/><path d="M2 12l13 13 13-13" fill="none" stroke="#1a2127" stroke-width="4"/></svg>Quinagem 3D</a>
+<nav aria-label="Principal"><a href="#particulares">Particulares</a><a href="#empresas">Empresas</a><a href="#limites">Limites</a></nav><div class="lg" role="group" aria-label="Português, English, Español"><a href="./" lang="pt" aria-current="page">PT</a><a href="en.html" lang="en">EN</a><a href="es.html" lang="es">ES</a></div><a class="bt" href="demonstracao/">Demonstração</a></div></header>
+<main id="topo">
+<section class="hero"><div class="w palco"><div><h1>Vê a peça ser quinada antes de cortares a chapa</h1><p>O Quinagem 3D lê o desenho, escolhe as ferramentas e a ordem das dobras, e avisa se alguma coisa bate na máquina.</p><div class="bts"><a class="bt" href="#particulares">Quero o programa</a><a class="bt cl" href="#empresas">Quero uma peça</a></div></div>
+<img id="q" src="img2/h56.webp" width="1600" height="1080" alt="Uma caixa de chapa azul entre o punção vermelho e a matriz, encostada aos dedos amarelos do esbarro"></div>
+<div class="cmd"><div class="w"><button class="bt" id="play" type="button">Quinar</button><div class="fita" id="fita"></div><dl class="val" id="v"></dl><small>Simulação feita pelo programa: caixa com retornos em aço macio de 1,5 mm, com as ferramentas de exemplo.</small></div></div></section>
+<section aria-label="Escolhe o teu caso"><div class="w duas">
+<article><img src="img2/ecra.webp" width="1400" height="800" alt="O programa aberto, com a simulação de uma caixa"><div><h2>Particulares</h2><p>Vê o que o programa faz, do desenho à ficha de quinagem. Está em ensaio e ainda não está aberto ao público.</p><div class="bts"><a class="bt" href="#particulares">Ver o programa</a><a class="bt cl" href="demonstracao/">Abrir a demonstração</a></div></div></article>
+<article><img src="img2/peca_muito_complexa.webp" width="1400" height="900" alt="Peça de chapa com treze dobras, furos e rasgos"><div><h2>Empresas</h2><p>Manda um STEP, um DXF ou só uma ideia. Recebes a peça testada em 3D, desenhada e pronta para mandar fazer.</p><a class="bt" href="#precos">Ver os preços</a></div></article>
+</div></section>
+<section style="padding-top:0"><div class="w filme"><div><h2>Treze dobras em 45 segundos</h2><p>A mesma peça, da chapa plana à última dobra, com os valores de cada passo.</p></div><video src="quinagem3d.mp4" poster="img2/capa.webp" controls muted playsinline preload="none" aria-label="Vídeo da simulação de uma peça com treze dobras"></video></div></section>
+<section id="particulares" style="padding-top:0"><div class="w"><div class="cab"><h2>Do desenho à ficha de quinagem</h2><p>Para particulares: tudo no mesmo programa, em português e sem precisar de internet.</p></div><div id="passos"></div></div></section>
+<section class="graf"><div class="w"><div class="cab"><h2>Pensado para quem está na quinadora</h2></div><div class="qd">
+<div><h3>Menos ferramenta para montar</h3><p>Começa pelos lados menores e acaba nos maiores, para não andares a trocar segmentos. Só usa mais estações quando isso facilita o trabalho.</p></div>
+<div><h3>Horn nas pontas</h3><p>Nas caixas fechadas, conta com segmentos Horn esquerdo e direito quando o punção normal não chega ao fim da dobra.</p></div>
+<div><h3>Contra dobras com o esbarro à altura certa</h3><p>O eixo R sobe ou desce para o dedo encostar na aba já feita. Podes mudar a altura à mão.</p></div>
+<div><h3>Soluções quando a peça não dá</h3><p>Vira o punção, experimenta outros mais altos ou adaptadores, ou propõe mudar uma aba. Só mostra o que calculou do princípio ao fim.</p></div>
+<div><h3>Ficha para a oficina</h3><p>Letra grande, um desenho por passo e espaço para apontar as correções à mão.</p></div>
+<div><h3>Orçamento e proposta</h3><p>Pões os teus preços, para a peça fabricada ou só para a preparação, e sai uma proposta em PDF para o cliente.</p></div>
+</div></div></section>
+<section id="limites"><div class="w lim"><div class="cab"><h2>É uma versão de ensaio</h2><p>Os valores são calculados e ainda não foram comparados com peças feitas numa quinadora. Confirma tudo na máquina e faz sempre uma peça de ensaio.</p></div><div class="col">
+<div><h3>O que tens de pôr</h3><ul><li>As medidas da tua máquina. A que vem no programa é um exemplo.</li><li>As tuas ferramentas e a carga gravada nelas. Podes importá-las de DXF ou STEP.</li><li>O raio, o retorno elástico e o fator K do teu material.</li></ul></div>
+<div><h3>O que o programa não faz</h3><ul><li>Não envia o programa para o comando da máquina: os valores passam-se à mão.</li><li>Não vê as mãos do operador, o peso da peça nem a chicotada da chapa.</li><li>Não faz peças estampadas, soldadas ou calandradas.</li></ul></div>
+</div></div></section>
+<section class="inst" id="demonstracao"><div class="w cx"><div class="topo"><div><h2>Experimenta a demonstração</h2><p>Quatro peças de exemplo em 3D, dobra a dobra, com os valores de cada passo. Abre no computador e no telemóvel, sem instalar.</p></div><div class="bts"><a class="bt" href="demonstracao/">Abrir a demonstração</a><a class="bt cl" id="demo">Falar sobre o programa</a></div></div></div></section>
+<section id="empresas"><div class="w"><div class="cab"><h2>Manda a peça ou a ideia</h2><p>Para empresas: não precisas de instalar nada nem de perceber de quinagem.</p></div>
+<div class="emp">
+<div><img src="img2/peca_teste_complexa.webp" width="1400" height="900" loading="lazy" alt="Painel de chapa com furos e rasgos"><h3>Tens o desenho</h3><p>Manda o STEP ou o DXF. Ficas a saber se a peça dá para quinar, com que ferramentas, por que ordem e com que força.</p></div>
+<div><img src="img2/suporte.webp" width="1400" height="900" loading="lazy" alt="Suporte de chapa com três abas"><h3>Queres mandar fazer</h3><p>Recebes a chapa plana em DXF e a ficha de quinagem, para dares à oficina que escolheres. O fabrico não está incluído.</p></div>
+<div><img src="img2/calha.webp" width="1400" height="900" loading="lazy" alt="Calha de chapa em C"><h3>Só tens uma ideia</h3><p>Basta um esboço ou uma fotografia com medidas. A peça é desenhada em 3D (CAD) e preparada para fabrico (CAM).</p></div>
+</div>
+<div class="qf"><h3>Quem prepara a peça</h3><p>Gonçalo Alves, quinador há 3 anos na indústria metalomecânica. Fez o Quinagem 3D e testa cada peça a pensar em quem a vai dobrar.</p></div>
+<div class="prc" id="precos"><h3>Preços</h3><dl>
+<div><dt>Teste de uma peça, até 4 dobras</dt><dd>Se dá para quinar, com que ferramentas e por que ordem. Se não der, o que mudar no desenho.</dd><dd class="eu">15 €</dd></div>
+<div><dt>Teste de uma peça, 5 a 10 dobras</dt><dd>O mesmo teste. Acima de 10 dobras, desde 50 €.</dd><dd class="eu">30 €</dd></div>
+<div><dt>Ficheiros para a oficina</dt><dd>A chapa plana em DXF e a ficha de quinagem em PDF. Soma-se ao teste.</dd><dd class="eu">+ 15 €</dd></div>
+<div><dt>Desenho de peça simples</dt><dd>A partir de um esboço: peça em 3D (STEP), chapa plana e ficha.</dd><dd class="eu">35 €</dd></div>
+<div><dt>Desenho de peça média</dt><dd>Com furos e várias abas. Conjuntos a 25 € por hora, com um máximo combinado antes.</dd><dd class="eu">70 €</dd></div>
+</dl><p>O primeiro teste de cada empresa é grátis, até 10 dobras. Acresce IVA, quando aplicável. Os valores são calculados: a oficina faz uma peça de ensaio antes da série.</p></div>
+<form id="f"><div><h3 style="font-size:25px">Preparar o pedido</h3><p style="margin-top:8px">Preenche o que souberes e deixa o resto em branco.</p></div><div class="cp">
+<label>Nome ou empresa<input id="f-nome" autocomplete="organization"></label>
+<label>O que tens<select id="f-tem"><option>Ficheiro STEP</option><option>Ficheiro DXF</option><option>Desenho em papel ou PDF</option><option>Só uma ideia</option></select></label>
+<label>O que queres<select id="f-quer"><option>Testar a peça e preparar a ficha</option><option>Só testar se dá para fazer</option><option>Desenhar a peça em 3D</option></select></label>
+<label>Material<select id="f-mat"><option>Não sei</option><option>Aço macio</option><option>Inox</option><option>Alumínio</option><option>Outro</option></select></label>
+<label>Espessura (mm)<input id="f-esp" inputmode="decimal"></label>
+<label>Quantidade<input id="f-qtd" inputmode="numeric"></label>
+<label class="tudo">Descreve a peça e para que serve<textarea id="f-txt" rows="5"></textarea></label></div>
+<div class="bts"><a class="bt" id="mail">Abrir no email</a><button class="bt cl" type="submit">Copiar o pedido</button></div>
+<p>Envia para <strong id="para" style="color:var(--ink)"></strong> e junta em anexo o ficheiro STEP ou DXF, o esboço ou as fotografias.</p><p id="ok" role="status" hidden></p><pre id="msg" hidden></pre></form></div></section>
+</main>
+<footer><div class="w"><div><b>Quinagem 3D, versão de ensaio</b><p>Todos os direitos reservados. Usa componentes de outros autores, como o Qt (LGPL). Não substitui o manual da máquina, a formação do operador nem as regras de segurança.</p></div>
+<nav aria-label="Página"><a href="#particulares">Particulares</a><a href="#empresas">Empresas</a><a href="#limites">Limites</a><a href="#demonstracao">Demonstração</a></nav>
+<nav aria-label="Ligações"><a id="cont"></a><a href="https://github.com/goncaloalves0465-web/quinagem-3d">GitHub</a><a href="https://github.com/goncaloalves0465-web/quinagem-3d/blob/main/LICENCA.txt">Condições de uso</a></nav></div></footer>
+<script>{
+const CONTACTO='goncaloalves0465@gmail.com';   // email à vista de todos
+const $=i=>document.getElementById(i);
+$('para').textContent=$('cont').textContent=CONTACTO;$('cont').href='mailto:'+CONTACTO;$('demo').href=`mailto:${CONTACTO}?subject=${encodeURIComponent('Programa completo')}`;
+$('passos').innerHTML=[['criar','Desenha a peça ou importa-a','Abre um STEP ou um DXF, ou desenha a peça no próprio programa: perfil, caixa ou chapa livre.'],
+['peca','Vê a chapa plana','A planificação sai com furos, linhas de dobra e medidas. Podes exportá-la em DXF para o corte.'],
+['ferramentas','Encontra as ferramentas','Procura um punção e uma matriz que façam a peça toda sem bater, entre as ferramentas que tens. Os raios grandes faz em vários toques, com a ferramenta normal.'],
+['montagem','Monta a máquina','Diz que segmentos montar, onde ficam a peça e os esbarros, e quanto é preciso abrir para a peça sair.'],
+['programa','Leva os valores para o comando','Ângulo, X, R, Y, posição dos dedos e força, passo a passo. Imprime tudo numa ficha em PDF.']].map(([i,t,d])=>`<article class="passo"><div><h3>${t}</h3><p>${d}</p></div><figure><img src="img2/${i}.webp" width="1120" height="770" loading="lazy" alt="Ecrã do programa: ${t.toLowerCase()}"></figure></article>`).join('');
+const V=[[7,'13,6','4,8','3,3 t'],[5,'13,6','4,8','3,3 t'],[8,'13,6','4,8','4,5 t'],[6,'13,6','4,8','4,5 t'],[3,'48,6','0','3,3 t'],[1,'48,6','0','3,3 t'],[4,'48,6','0','4,5 t'],[2,'48,6','0','4,5 t']];
+const src=i=>'img2/h'+String(i).padStart(2,'0')+'.webp',cache=[],b=$('play');let t=0,novo=1,at=56;
+$('fita').innerHTML=V.map((x,i)=>`<button type="button" data-i="${i}" aria-label="Passo ${i+1}, dobra ${x[0]}"><i><b></b></i><span>Passo <b>${i+1}</b></span></button>`).join('');
+const P=[...$('fita').children];
+const ver=()=>{const k=at>>3,x=V[k];$('q').src=src(at);P.forEach((e,i)=>{e.setAttribute('aria-current',i===k);e.querySelector('i b').style.width=i<k?'100%':i>k?'0':(at%8)/7*100+'%'});
+$('v').innerHTML=[['Dobra',x[0]],['X',x[1]+' mm'],['R',x[2]+' mm'],['Y','-3,19 mm'],['Força',x[3]]].map(([a,c])=>`<div><dt>${a}</dt><dd>${c}</dd></div>`).join('')};
+const para=()=>{clearInterval(t);t=0;b.textContent='Quinar'};
+const carrega=()=>{if(!cache.length)for(let i=0;i<64;i++){const m=new Image;m.src=src(i);cache.push(m)}};
+const toca=()=>{carrega();b.textContent='Parar';t=setInterval(()=>{at++;ver();if(at>=63)para()},200)};
+b.addEventListener('click',()=>{if(t)return para();if(novo||at>=63)at=0;novo=0;ver();toca()});
+$('fita').addEventListener('click',e=>{const p=e.target.closest('button');if(!p)return;para();carrega();novo=0;at=p.dataset.i*8;ver()});
+const ped=()=>{const g=i=>$('f-'+i).value.trim();return ['Pedido para o Quinagem 3D','',
+...[['Nome ou empresa','nome'],['O que tenho','tem'],['O que quero','quer'],['Material','mat'],['Espessura (mm)','esp'],['Quantidade','qtd'],['Descrição','txt']].filter(([,i])=>g(i)).map(([n,i])=>n+': '+g(i))].join('\n')};
+const liga=()=>{$('mail').href=`mailto:${CONTACTO}?subject=${encodeURIComponent('Pedido de peça')}&body=${encodeURIComponent(ped())}`};
+liga();$('f').addEventListener('input',liga);
+$('f').addEventListener('submit',async e=>{e.preventDefault();const m=ped();$('msg').textContent=m;$('msg').hidden=$('ok').hidden=false;
+try{await navigator.clipboard.writeText(m);$('ok').textContent='Pedido copiado. Ainda não foi enviado: cola-o no email e junta os ficheiros.'}catch{$('ok').textContent='Não deu para copiar sozinho. Seleciona o texto em baixo e copia-o.'}});
+ver();addEventListener('load',()=>setTimeout(carrega,600));
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),F=[...document.querySelectorAll('#f input,#f select,#f textarea')];
+h?.snapshot(()=>({f:F.map(e=>[e.id,e.value])}));h?.ready(d=>{d?.f?.forEach(([i,x])=>{const e=$(i);if(e&&x){e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}))}})})</script></body></html>

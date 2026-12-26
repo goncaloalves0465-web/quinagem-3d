@@ -1,0 +1,16 @@
+﻿QUINAGEM 3D, versão 6.7 ensaio 7
+CONDIÇÕES DA VERSÃO DE ENSAIO
+
+1. O programa pertence ao seu autor. Todos os direitos reservados.
+2. Podes instalá-lo e usá-lo sem pagar, só para o experimentar e dizer ao autor o que achas.
+3. Não podes vendê-lo, alugá-lo, publicá-lo nem passá-lo a outras pessoas sem o autor autorizar.
+4. Os ficheiros que fizeres com o programa são teus.
+5. O programa é dado tal como está. Pode ter erros e o autor não dá garantia de que os valores estejam certos.
+6. Os valores são calculados e ainda não foram comparados com peças feitas numa quinadora. Quem usa a máquina tem de confirmar a força, as ferramentas, as medidas e a ordem das dobras, e fazer uma peça de ensaio.
+7. O programa não substitui o manual da máquina, a formação do operador nem as regras de segurança.
+8. Até onde a lei deixar, o autor não responde por estragos em máquinas, ferramentas ou peças, nem por trabalho perdido. Nada aqui tira direitos que a lei não deixe tirar.
+9. O autor pode acabar com esta versão de ensaio quando quiser.
+
+Este programa usa componentes de outros autores, cada um com a sua licença. Estão na pasta "licencas". O Qt (PySide6) e o GEOS são usados com a licença LGPL: os ficheiros deles estão à parte, na pasta "_internal", e podes trocá-los por outras versões compatíveis. As condições acima não te tiram os direitos que essas licenças te dão sobre esses componentes.
+
+"Wila" e "Trumpf" são marcas dos seus donos. Aparecem só para dizer que tipo de encaixe a ferramenta tem. Este programa não é deles nem foi aprovado por eles.

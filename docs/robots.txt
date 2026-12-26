@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://goncaloalves0465-web.github.io/quinagem-3d/sitemap.xml
